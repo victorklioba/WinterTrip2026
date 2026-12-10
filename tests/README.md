@@ -1,8 +1,7 @@
 # Тести сайту
 
     npm i -D playwright html-validate
-    npx html-validate -c tests/.htmlvalidate.json index.html
-    node tests/test.mjs "$PWD/index.html"
-    node tests/test.mjs "$PWD/material.html"
+    npx html-validate -c tests/.htmlvalidate.json *.html
+    for f in index apple material; do node tests/test.mjs "$PWD/$f.html"; done
 
-Перевіряють: валідність HTML, відсутність JS-помилок, горизонтального скролу на 360/390/768/1280 px у світлій і темній темі, розмір кнопок, вміст (учасники, дні, міста, відео), таймер подорожі, список речей і бінго.
+Перевіряють: валідність HTML, відсутність JS-помилок і горизонтального скролу на 360/390/768/1280 px у світлій і темній темі, розмір кнопок, вміст (герої і їхній вік, дні, міста, відео, Братислава лише ночівля), таймер подорожі, карту з автобусом, список речей і обидва бінго.
