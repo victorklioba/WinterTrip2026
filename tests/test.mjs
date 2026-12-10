@@ -22,7 +22,7 @@ for (const [w, h, name] of [[360, 780, 'phone-360'], [390, 844, 'iphone-390'], [
       const small = await page.evaluate(() => [...document.querySelectorAll('.bingo button,.chk label,.btn,.vids a,#breset,#preset')].filter(e => e.getBoundingClientRect().height < 44).length);
       ok(small === 0, `${name}: усі кнопки мінімум 44px`);
     }
-    await page.screenshot({ path: `shot-${name}-${scheme}.png`, fullPage: scheme === 'light' && (w === 390 || w === 1280) });
+    await page.screenshot({ path: `${process.env.P||''}shot-${name}-${scheme}.png`, fullPage: scheme === 'light' && (w === 390 || w === 1280) });
     await ctx.close();
   }
 }
