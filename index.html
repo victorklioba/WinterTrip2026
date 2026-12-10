@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Різдвяна подорож Європою</title>
+<meta name="claude:search" content="Родинний міні-сайт про зимову автобусну подорож на різдвяні ярмарки: Будапешт, Братислава, Відень і Прага. Нічна ілюстрація з чотирма містами під святковою гірляндою, учасники подорожі, програма по днях, зворотний відлік до виїзду, список речей з галочками та дитячий квест-бінго. Схоже на святковий путівник або адвент-календар.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: family winter trip, warm and playful for kids 9+
+   IDEA a Christmas-market travel booklet with a garland of lights joining four capitals
+   PICTURE night skyline: Budapest Parliament, Bratislava castle, Vienna cathedral, Prague Tyn towers under one garland, a bus on the road
+   COLOUR night blue ground, warm gold lights, festive red accent, snow white
+   TYPE Rubik 800 display + Nunito text (both Cyrillic)
+   LAYOUT nav, title over full-width scene, countdown strip; then travellers, days, food, packing, quest, footer; stacks below 600px */
+:root{color-scheme:dark;--bg:#0d1b3d;--bg2:#13285a;--card:#182f66;--ink:#f6f1e7;--mute:#b9c3dd;--gold:#ffc94a;--red:#e8414b;--green:#3fb37f;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+h3{font-size:21px}
+a{color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(13,27,61,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(5vw,16px)}
+nav b{font-family:Rubik;font-weight:800;color:var(--gold);margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--gold)}
+.hero{background:linear-gradient(#0a1530,#13285a 70%,#1c3a78);padding-bottom:0}
+.hero h1{font-size:clamp(38px,6.5vw,76px);font-weight:800}
+.hero h1 span{color:var(--gold)}
+.sub{font-size:clamp(18px,2.2vw,22px);margin:12px 0 4px;font-weight:600}
+.route{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px;padding:0;list-style:none}
+.route li{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:800;white-space:nowrap}
+.route li i{font-style:normal;color:var(--gold);margin-right:6px}
+.scene{display:block;width:100%;height:auto;margin-top:12px}
+.snow circle{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(440px)}}
+.bus{animation:drive 14s linear infinite}
+@keyframes drive{from{transform:translateX(-160px)}to{transform:translateX(1260px)}}
+@media(prefers-reduced-motion:reduce){.snow circle,.bus{animation:none}}
+.count{background:var(--red);padding-block:22px}
+.count .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.count p{margin:0;font-weight:800;font-size:19px}
+.cd{display:flex;gap:10px}
+.cd div{background:rgba(0,0,0,.18);border-radius:12px;padding:6px 12px;text-align:center;min-width:64px}
+.cd b{display:block;font:800 clamp(24px,4vw,34px)/1.1 Rubik;font-variant-numeric:tabular-nums}
+.cd small{font-size:13px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center}
+.p svg{width:96px;height:96px;display:block;margin:0 auto 10px}
+.p h3{font-size:22px}
+.p span{color:var(--mute);font-size:15px}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:18px;color:var(--mute);font-size:15px}
+.fam div{border-left:3px solid var(--gold);padding-left:12px}
+.days{background:var(--bg2)}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.dn{font:800 46px/1 Rubik;color:var(--c)}
+.dn small{display:block;font:600 15px/1.4 Nunito;color:var(--mute);margin-top:6px}
+.flag{display:inline-block;background:var(--c);color:#0d1b3d;font-weight:800;border-radius:8px;padding:2px 10px;font-size:14px;margin-bottom:8px}
+.day h3{font-size:clamp(22px,3vw,28px);margin-bottom:8px}
+.day p{margin:0 0 10px;max-width:72ch}
+.see{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;padding:0;list-style:none}
+.see li{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:15px;background:rgba(255,255,255,.05)}
+.hotel{font-size:15px;color:var(--mute)}
+.hotel b{color:var(--ink)}
+.extra{font-size:15px;background:rgba(255,201,74,.12);border-radius:10px;padding:8px 12px;display:inline-block}
+.day.now{background:rgba(255,201,74,.07);border-radius:16px;padding-inline:16px;outline:2px solid var(--gold)}
+.food{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.f{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.f svg{width:64px;height:64px;margin-bottom:8px}
+.f p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:6px 0}
+.chk{list-style:none;padding:0!important}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.chk input:checked+span{text-decoration:line-through;color:var(--mute)}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:9px;margin:10px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.meta{font-size:14px;color:var(--mute)}
+button{font:700 15px Nunito;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bingo button{color:var(--ink);border:2px dashed var(--line);border-radius:16px;min-height:96px;padding:10px;font-size:15px;line-height:1.3;background:var(--card)}
+.bingo button small{display:block;color:var(--mute);font-weight:600;font-size:13px;margin-top:4px}
+.bingo button[aria-pressed=true]{border:2px solid var(--gold);background:#3a3a2a;color:var(--gold)}
+.win{font-weight:800;color:var(--gold);min-height:1.6em}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:0;padding:0;list-style:none}
+.rules li{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.rules b{display:block;font-family:Rubik;font-size:18px;margin-bottom:4px;color:var(--gold)}
+footer{background:#081229;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(max-width:700px){.day{grid-template-columns:1fr;gap:6px}.dn{font-size:36px}.dn small{display:inline;margin-left:10px}.bingo{grid-template-columns:repeat(2,minmax(0,1fr))}nav b{width:100%}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Зимова подорож 2026</b><a href="#team">Хто їде</a><a href="#days">Програма</a><a href="#food">Смаколики</a><a href="#pack">Збори</a><a href="#quest">Квест</a></div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+<h1>В передчутті Різдва, <span>в очікуванні дива</span></h1>
+<p class="sub">10-14 грудня 2026 · 4 країни · 5 днів · 6 мандрівників</p>
+<ul class="route"><li><i>1</i>Будапешт</li><li><i>2</i>Братислава</li><li><i>3</i>Відень</li><li><i>4</i>Прага</li></ul>
+</div>
+<svg class="scene" viewBox="0 0 1200 420" role="img" aria-label="Нічні силуети Будапешта, Братислави, Відня і Праги під святковою гірляндою, внизу їде автобус">
+<defs>
+<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f0ff"/><stop offset="1" stop-color="#b9c8ec"/></linearGradient>
+<linearGradient id="bld" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a1736"/><stop offset="1" stop-color="#16295a"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+<g id="win"><rect width="7" height="11" rx="3" fill="#ffd76a"/></g>
+</defs>
+<g id="stars"></g>
+<path d="M0 330 Q200 300 400 322 T800 315 T1200 325 V420 H0Z" fill="#20407f" opacity=".7"/>
+<!-- Budapest Parliament -->
+<g transform="translate(40 0)" fill="url(#bld)">
+<rect x="0" y="250" width="250" height="80"/><rect x="20" y="230" width="210" height="22"/>
+<path d="M95 230 Q125 150 155 230Z"/><rect x="121" y="130" width="8" height="40"/>
+<path d="M30 230 l6-40 6 40Z M208 230 l6-40 6 40Z M70 230 l5-28 5 28Z M170 230 l5-28 5 28Z"/>
+<g>
+<use href="#win" x="20" y="268"/><use href="#win" x="45" y="268"/><use href="#win" x="70" y="268"/><use href="#win" x="95" y="268"/><use href="#win" x="148" y="268"/><use href="#win" x="173" y="268"/><use href="#win" x="198" y="268"/><use href="#win" x="223" y="268"/><use href="#win" x="121" y="262"/>
+</g>
+</g>
+<!-- Bratislava castle -->
+<g transform="translate(330 0)" fill="url(#bld)">
+<path d="M-20 330 Q90 255 200 330Z" fill="#183467"/>
+<rect x="30" y="210" width="120" height="85"/>
+<rect x="22" y="180" width="24" height="115"/><rect x="134" y="180" width="24" height="115"/>
+<path d="M18 182 l16-22 16 22Z M130 182 l16-22 16 22Z"/>
+<use href="#win" x="60" y="232"/><use href="#win" x="85" y="232"/><use href="#win" x="110" y="232"/><use href="#win" x="60" y="260"/><use href="#win" x="110" y="260"/><use href="#win" x="30" y="205"/><use href="#win" x="142" y="205"/>
+</g>
+<!-- Vienna St. Stephen -->
+<g transform="translate(590 0)" fill="url(#bld)">
+<rect x="0" y="240" width="200" height="90"/>
+<path d="M0 240 L100 175 L200 240Z" fill="#1d3a7a"/>
+<path d="M30 230 L100 185 L170 230" stroke="#ffc94a" stroke-width="3" fill="none" opacity=".6"/>
+<path d="M150 240 L162 70 L174 240Z"/><rect x="150" y="200" width="24" height="40"/>
+<use href="#win" x="20" y="262"/><use href="#win" x="50" y="262"/><use href="#win" x="80" y="262"/><use href="#win" x="110" y="262"/><use href="#win" x="158" y="212"/>
+</g>
+<!-- Prague Tyn -->
+<g transform="translate(870 0)" fill="url(#bld)">
+<rect x="0" y="250" width="290" height="80"/>
+<rect x="60" y="170" width="38" height="80"/><rect x="150" y="170" width="38" height="80"/>
+<path d="M56 172 L79 90 L102 172Z M146 172 L169 90 L192 172Z"/>
+<path d="M56 172 l4-26 4 26Z M94 172 l4-26 4 26Z M146 172 l4-26 4 26Z M184 172 l4-26 4 26Z"/>
+<rect x="104" y="215" width="40" height="35"/>
+<use href="#win" x="75" y="195"/><use href="#win" x="165" y="195"/><use href="#win" x="20" y="268"/><use href="#win" x="120" y="268"/><use href="#win" x="220" y="268"/><use href="#win" x="255" y="268"/>
+</g>
+<path id="gar" d="M0 60 Q150 120 300 70 T600 70 T900 70 T1200 60" fill="none" stroke="#2a3f6e" stroke-width="2"/>
+<g id="bulbs"></g>
+<path d="M0 345 Q300 325 600 342 T1200 338 V420 H0Z" fill="url(#hill)"/>
+<rect x="0" y="372" width="1200" height="20" fill="#9fb0d8"/>
+<g class="bus"><rect x="0" y="342" width="120" height="38" rx="9" fill="#e8414b"/><rect x="8" y="350" width="88" height="14" rx="3" fill="#ffe6a8"/><rect x="100" y="350" width="14" height="14" rx="3" fill="#ffe6a8"/><circle cx="26" cy="382" r="9" fill="#0d1b3d"/><circle cx="94" cy="382" r="9" fill="#0d1b3d"/><circle cx="122" cy="370" r="10" fill="url(#glow)"/></g>
+<g class="snow" fill="#fff" id="snow"></g>
+</svg>
+</header>
+
+<section class="count band"><div class="wrap">
+<p id="cdText">До виїзду зі Львова залишилось</p>
+<div class="cd" id="cd"><div><b id="cdD">0</b><small>днів</small></div><div><b id="cdH">0</b><small>годин</small></div><div><b id="cdM">0</b><small>хвилин</small></div></div>
+</div></section>
+
+<section class="band" id="team"><div class="wrap">
+<h2>Хто їде</h2>
+<p class="lead">Дві сестри і четверо дітей: одна велика команда, один автобус і чотири різдвяні столиці.</p>
+<div class="team" id="people"></div>
+<div class="fam"><div><b>Команда Саші:</b> Саша і мама</div><div><b>Команда Іри:</b> тітка Іра, Оля, Іван та Олексій</div></div>
+</div></section>
+
+<section class="band days" id="days"><div class="wrap">
+<h2>Програма по днях</h2>
+<p class="lead">Чотири країни за п'ять днів. Ярмарки найкращі ввечері, коли запалюються тисячі вогнів і пахне корицею, випічкою та смаженими каштанами.</p>
+<div id="dayList"></div>
+<p class="meta">Організатор може змінювати порядок програми без зміни кількості послуг.</p>
+</div></section>
+
+<section class="band" id="food"><div class="wrap">
+<h2>Що скуштувати на ярмарках</h2>
+<p class="lead">Маленький гастро-квест: спробуйте хоча б три смаколики і оберіть найсмачніший.</p>
+<div class="food" id="foodList"></div>
+</div></section>
+
+<section class="band days" id="pack"><div class="wrap">
+<h2>Збираємось у дорогу</h2>
+<div class="two">
+<div class="box">
+<h3>Рюкзак мандрівника</h3>
+<div class="bar"><i id="pbar"></i></div><p class="meta" id="pmeta">Зібрано 0 з 0</p>
+<ul class="chk" id="packList"></ul>
+<button id="preset" type="button">Почати спочатку</button>
+</div>
+<div>
+<div class="box" style="margin-bottom:20px">
+<h3>Документи</h3>
+<ul>
+<li><b>Дорослим:</b> закордонний паспорт</li>
+<li><b>Дітям:</b> біометричний закордонний паспорт, оригінал свідоцтва про народження</li>
+<li>Оригінал нотаріальної згоди батьків на виїзд дитини</li>
+<li>Страховий поліс</li>
+</ul>
+</div>
+<div class="box">
+<h3>Збір 10 грудня</h3>
+<ul>
+<li><b style="white-space:nowrap">5:00 збір, 5:05 виїзд:</b> Церква Різдва Пресвятої Богородиці, майдан святого Івана Павла ІІ, 1</li>
+<li><b style="white-space:nowrap">5:20 збір, 5:30 виїзд:</b> паркувальний майданчик навпроти ТРЦ «Скриня»</li>
+</ul>
+<p class="meta">Гроші: краще дрібні купюри євро і банківська картка (в Угорщині форинти).</p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="quest"><div class="wrap">
+<h2>Квест-бінго для дітей</h2>
+<p class="lead">Побачив, торкнувся сніжинкою. Збери цілий ряд, стовпчик або всі 16 і отримай титул Головного Мандрівника!</p>
+<div class="bingo" id="bingo"></div>
+<p class="win" id="win" aria-live="polite"></p>
+<button id="breset" type="button">Очистити картку</button>
+</div></section>
+
+<section class="band days"><div class="wrap">
+<h2>Правила нашої команди</h2>
+<ul class="rules">
+<li><b>Не запізнюємось</b>Ні на сніданок, ні до автобуса. Запізнення одного забирає вільний час у всіх.</li>
+<li><b>В автобусі сидимо</b>Під час руху ходити салоном не можна. Зупинки кожні 3-3,5 години.</li>
+<li><b>На кордоні без фото</b>Фотографувати там заборонено. Паспорти тримаємо напоготові без обкладинок.</li>
+<li><b>У готелі тихо</b>Після 22:00 тиша. Зі шведського столу нічого не виносимо.</li>
+<li><b>Тримаємось разом</b>У натовпі на ярмарках діти завжди поруч із дорослими і знають, де місце зустрічі.</li>
+<li><b>Перекус сухий</b>Печиво, горішки, сухарики. М'ясо, ковбасу і молочне через кордон не везуть.</li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<span>Зимова подорож 2026: Будапешт, Братислава, Відень, Прага</span>
+<a href="#top">Нагору</a>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* scene: stars, garland bulbs, snow */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$('stars').innerHTML=Array.from({length:60},()=>`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*200).toFixed(0)}" r="${(rnd()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
+const g=$('gar'),L=g.getTotalLength(),cols=['#ffc94a','#e8414b','#3fb37f','#7fc8ff'];
+$('bulbs').innerHTML=Array.from({length:30},(_,i)=>{const p=g.getPointAtLength(L*(i+.5)/30);return `<circle cx="${p.x}" cy="${p.y+8}" r="14" fill="url(#glow)" opacity=".5"/><circle cx="${p.x}" cy="${p.y+8}" r="5.5" fill="${cols[i%4]}"/>`}).join('');
+$('snow').innerHTML=Array.from({length:45},()=>`<circle cx="${(rnd()*1200).toFixed(0)}" cy="0" r="${(rnd()*2+1).toFixed(1)}" opacity="${(rnd()*.5+.4).toFixed(2)}" style="animation-duration:${(rnd()*8+6).toFixed(1)}s;animation-delay:-${(rnd()*14).toFixed(1)}s"/>`).join('');
+
+/* people */
+const face=(hair,top,long,big)=>`<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#22407f"/><path d="M14 96 Q48 ${big?58:64} 82 96Z" fill="${top}"/>${long?`<path d="M26 40 Q24 74 34 76 L62 76 Q72 74 70 40Z" fill="${hair}"/>`:''}<circle cx="48" cy="${big?44:48}" r="${big?20:18}" fill="#f2c9a5"/><path d="M${big?28:30} ${big?42:46} Q48 ${big?14:20} ${big?68:66} ${big?42:46} Q58 ${big?32:36} 48 ${big?34:38} Q38 ${big?32:36} ${big?28:30} ${big?42:46}Z" fill="${hair}"/><circle cx="41" cy="${big?46:50}" r="2" fill="#2a1a10"/><circle cx="55" cy="${big?46:50}" r="2" fill="#2a1a10"/><path d="M42 ${big?53:57} Q48 ${big?58:62} 54 ${big?53:57}" stroke="#a5523a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${big?26:28} ${big?30:34} Q48 ${big?8:14} ${big?70:68} ${big?30:34} L${big?66:64} ${big?36:40} Q48 ${big?24:28} ${big?30:32} ${big?36:40}Z" fill="#e8414b"/><circle cx="48" cy="${big?10:16}" r="5" fill="#fff"/></svg>`;
+const people=[
+ ['Саша','9 років, головний дослідник',face('#6b4226','#3fb37f',0,0)],
+ ['Мама Саші','капітан команди',face('#3b2416','#7fc8ff',1,1)],
+ ['Тітка Іра','мамина сестра, штурман',face('#a0662e','#ffc94a',1,1)],
+ ['Оля','мандрівниця',face('#c58a3e','#e8414b',1,0)],
+ ['Іван','мандрівник',face('#4a2e1c','#7fc8ff',0,0)],
+ ['Олексій','мандрівник',face('#8a5a2b','#ffc94a',0,0)]
+];
+$('people').innerHTML=people.map(p=>`<div class="p">${p[2]}<h3>${p[0]}</h3><span>${p[1]}</span></div>`).join('');
+
+/* days */
+const days=[
+ {n:1,d:'10.12',w:'четвер',c:'#e8414b',flag:'Україна → Угорщина',t:'Дорога до Будапешта',txt:'О 5:30 виїжджаємо зі Львова, перетинаємо кордон і їдемо до Будапешта. Поселяємось у готелі, а ввечері програма «В світлі тисячі вогнів»: прогулянка на кораблику по Дунаю між сяючими мостами.',see:['Кордон','Дунай','Вечірні вогні'],hotel:'Danubius Hotel Hungaria City Center 4*',extra:'Вечірня програма з корабликом: 25 €'},
+ {n:2,d:'11.12',w:'пʼятниця',c:'#3fb37f',flag:'Угорщина → Словаччина',t:'Будапешт, перлина Дунаю',txt:'Після сніданку автобусно-пішохідна екскурсія: базиліка Святого Іштвана, грандіозний Парламент, площа Свободи і Ланцюговий міст, який охороняють величезні кам\'яні леви. Потім вільний час на різдвяному ярмарку, сувеніри і подарунки. Увечері переїзд до Братислави.',see:['Базиліка Св. Іштвана','Парламент','Площа Свободи','Ланцюговий міст з левами','Різдвяний ярмарок'],hotel:'Hotel Modena 3*, Братислава'},
+ {n:3,d:'12.12',w:'субота',c:'#ffc94a',flag:'Австрія → Чехія',t:'Відень, місто музики',txt:'Оглядова екскурсія містом великих композиторів, яке називають серцем Європи. Побачимо Віденську оперу, Хофбург (палац Габсбургів), площу Марії Терезії, собор Святого Стефана, Парламент і Ратушу. Далі ярмарок, національна кухня і переїзд до Праги.',see:['Віденська опера','Хофбург','Площа Марії Терезії','Собор Св. Стефана','Ратуша','Курсалон'],hotel:'Hotel Oáza Praha 3*'},
+ {n:4,d:'13.12',w:'неділя',c:'#7fc8ff',flag:'Чехія → Україна',t:'Казкова Прага',txt:'Середньовічні вулички пахнуть ваніллю, мигдалем і медом. Порохова вежа, Каролінум (перший університет), костел Діви Марії перед Тином, Старомістська площа з Астрономічним годинником, Карлова вулиця і, звісно, Карлів міст! Увечері кораблик по Влтаві з вечерею, а потім виїзд додому.',see:['Порохова вежа','Каролінум','Тинський храм','Астрономічний годинник','Карлів міст'],extra:'Кораблик по Влтаві з вечерею: 40 € дорослі / 35 € діти'},
+ {n:5,d:'14.12',w:'понеділок',c:'#f6f1e7',flag:'Україна',t:'Повернення до Львова',txt:'Прибуваємо додому з валізою вражень, подарунків і фотографій. Час розповісти бабусям і друзям, що найбільше сподобалось!',see:['Вдома!']}
+];
+const today=new Date(),td=String(today.getDate()).padStart(2,'0')+'.'+String(today.getMonth()+1).padStart(2,'0');
+$('dayList').innerHTML=days.map(x=>`<article class="day${today.getFullYear()===2026&&td===x.d?' now':''}" style="--c:${x.c}"><div class="dn">День ${x.n}<small>${x.d}, ${x.w}</small></div><div><span class="flag">${x.flag}</span><h3>${x.t}</h3><p>${x.txt}</p><ul class="see">${x.see.map(s=>`<li>${s}</li>`).join('')}</ul>${x.hotel?`<p class="hotel">Ночуємо: <b>${x.hotel}</b></p>`:''}${x.extra?`<span class="extra">${x.extra}</span>`:''}</div></article>`).join('');
+
+/* food */
+const ic=(body)=>`<svg viewBox="0 0 64 64" aria-hidden="true">${body}</svg>`;
+const food=[
+ ['Трдельник','Чехія. Гаряча трубочка з тіста, обсипана цукром і горіхами.',ic('<rect x="22" y="6" width="20" height="52" rx="10" fill="#d58a3a"/><path d="M22 16h20M22 26h20M22 36h20M22 46h20" stroke="#8a4f1c" stroke-width="3"/>')],
+ ['Смажені каштани','Усі міста. Гарячі, в паперовому кульку, гріють руки.',ic('<path d="M10 24h44l-6 34H16Z" fill="#e8414b"/><circle cx="24" cy="20" r="9" fill="#7a3d1a"/><circle cx="40" cy="20" r="9" fill="#8a4a20"/><circle cx="32" cy="14" r="8" fill="#6b3214"/>')],
+ ['Празька шинка','Чехія. Запікається на вертелі просто на площі.',ic('<ellipse cx="32" cy="34" rx="22" ry="16" fill="#d9776a"/><ellipse cx="32" cy="34" rx="12" ry="8" fill="#f2b3a6"/><rect x="4" y="32" width="56" height="4" fill="#ccc"/>')],
+ ['Імбирні пряники','Усі ярмарки. Сердечка, зірочки і чоловічки з глазур\'ю.',ic('<circle cx="32" cy="16" r="9" fill="#b9733a"/><path d="M20 26h24l8 10-8 2v18h-8l-4-10-4 10h-8V38l-8-2Z" fill="#b9733a"/><path d="M28 32h8M28 40h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>')],
+ ['Дитячий пунш','Гарячий фруктовий напій без алкоголю, часто в святковій чашці на згадку.',ic('<path d="M14 18h30v30a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8Z" fill="#e8414b"/><path d="M44 26h6a6 6 0 0 1 0 12h-6" stroke="#e8414b" stroke-width="4" fill="none"/><path d="M22 6q4 5 0 10M32 6q4 5 0 10" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>')],
+ ['Кюртешкалач','Угорщина. Солодкий «димарський» калач, схожий на трдельник.',ic('<path d="M18 50 L26 8 L38 8 L46 50Z" fill="#e0a24a"/><path d="M20 40h24M22 30h20M24 20h16" stroke="#9a5b1e" stroke-width="3"/>')]
+];
+$('foodList').innerHTML=food.map(f=>`<div class="f">${f[2]}<h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+/* packing */
+const pack=['Закордонний паспорт','Свідоцтво про народження і згода на виїзд','Страховий поліс','Зручне тепле взуття','Шапка, шарф, рукавички','Подушечка під голову','Плед для автобуса','Вологі серветки й антисептик','Аптечка з потрібними ліками','Зарядка і павербанк','Сухий перекус і вода','Дрібні купюри та банківська картка'];
+let got=store.get('wt-pack',[]);
+const drawPack=()=>{$('packList').innerHTML=pack.map((p,i)=>`<li><label><input type="checkbox" id="pk${i}" data-i="${i}" ${got.includes(i)?'checked':''}><span>${p}</span></label></li>`).join('');const n=got.length;$('pbar').style.width=(n/pack.length*100)+'%';$('pmeta').textContent=`Зібрано ${n} з ${pack.length}`+(n===pack.length?': можна їхати!':'')};
+$('packList').addEventListener('change',e=>{const i=+e.target.dataset.i;got=e.target.checked?[...got,i]:got.filter(x=>x!==i);store.set('wt-pack',got);drawPack()});
+$('preset').onclick=()=>{got=[];store.set('wt-pack',got);drawPack()};
+drawPack();
+
+/* bingo */
+const bingo=[['Кам\'яні леви','Будапешт'],['Кораблик на Дунаї','Будапешт'],['Купол Парламенту','Будапешт'],['Замок на пагорбі','Братислава'],['Червоний автобус-двоповерховик','будь-де'],['Найвища ялинка','ярмарок'],['Шпиль собору','Відень'],['Кінь з каретою','Відень'],['Оперний театр','Відень'],['Астрономічний годинник','Прага'],['Карлів міст','Прага'],['Дві вежі з шпилями','Прага'],['Хтось у костюмі Санти','ярмарок'],['Сніговик або сніг','будь-де'],['Трамвай','будь-де'],['Кораблик на Влтаві','Прага']];
+let hit=store.get('wt-bingo',[]);
+const lines=[];for(let r=0;r<4;r++){lines.push([0,1,2,3].map(c=>r*4+c));lines.push([0,1,2,3].map(c=>c*4+r))}lines.push([0,5,10,15],[3,6,9,12]);
+const drawB=()=>{$('bingo').innerHTML=bingo.map((b,i)=>`<button type="button" id="bg${i}" data-i="${i}" aria-pressed="${hit.includes(i)}">${hit.includes(i)?'❄ ':''}${b[0]}<small>${b[1]}</small></button>`).join('');const full=lines.filter(l=>l.every(i=>hit.includes(i))).length;$('win').textContent=hit.length===16?'Уся картка! Ти Головний Мандрівник Різдва!':full?`Бінго! Зібрано ліній: ${full}`:`Знайдено ${hit.length} з 16`};
+$('bingo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;hit=hit.includes(i)?hit.filter(x=>x!==i):[...hit,i];store.set('wt-bingo',hit);drawB()});
+$('breset').onclick=()=>{hit=[];store.set('wt-bingo',hit);drawB()};
+drawB();
+
+/* countdown to 10.12.2026 5:00 Kyiv (UTC+2) */
+const start=Date.UTC(2026,11,10,3,0),end=Date.UTC(2026,11,14,10,0);
+const tick=()=>{const now=Date.now();let ms=start-now;
+ if(ms<=0&&now<end){$('cdText').textContent='Ми вже в дорозі! До повернення у Львів';ms=end-now}
+ else if(now>=end){$('cdText').textContent='Подорож завершилась. Дякуємо за чарівні спогади!';$('cd').style.display='none';return}
+ const m=Math.floor(ms/6e4);$('cdD').textContent=Math.floor(m/1440);$('cdH').textContent=Math.floor(m%1440/60);$('cdM').textContent=m%60};
+tick();setInterval(tick,30000);
+}
+</script>
+</body>
+</html>
