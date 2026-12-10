@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Різдвяна подорож Європою</title>
-<meta name="claude:search" content="Родинний міні-сайт про зимову автобусну подорож на різдвяні ярмарки: Будапешт, Братислава, Відень і Прага. Нічна ілюстрація з чотирма містами під святковою гірляндою, учасники подорожі, програма по днях, зворотний відлік до виїзду, список речей з галочками та дитячий квест-бінго. Схоже на святковий путівник або адвент-календар.">
+<meta name="claude:search" content="Родинний міні-сайт про зимову автобусну подорож на різдвяні ярмарки: Будапешт, Братислава, Відень і Прага. Нічна ілюстрація з чотирма містами під святковою гірляндою, учасники подорожі, програма по днях, факти про міста з відео, зворотний відлік до виїзду, список речей з галочками та дитячий квест-бінго. Схоже на святковий путівник або адвент-календар.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -96,13 +96,29 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:0;padding:0;list-style:none}
 .rules li{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
 .rules b{display:block;font-family:Rubik;font-size:18px;margin-bottom:4px;color:var(--gold)}
+.cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.city{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.city header{background:var(--c);color:#0d1b3d;padding:16px 20px}
+.city header h3{font-size:clamp(24px,3vw,30px)}
+.city header p{margin:2px 0 0;font-weight:700;font-size:15px}
+.cbody{padding:18px 20px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin:0 0 14px}
+.words div{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;font-size:14px;color:var(--mute)}
+.words b{display:block;color:var(--ink);font-size:16px}
+.facts{margin:0 0 14px;padding-left:20px}
+.facts li{margin:6px 0}
+.vids{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vids a{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.vids a:hover{background:rgba(255,255,255,.12)}
+.vids svg{flex:none;width:28px;height:20px}
+.cbody h4{font:700 16px Rubik;margin:0 0 8px;color:var(--gold)}
 footer{background:#081229;color:var(--mute);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 @media(max-width:700px){.day{grid-template-columns:1fr;gap:6px}.dn{font-size:36px}.dn small{display:inline;margin-left:10px}.bingo{grid-template-columns:repeat(2,minmax(0,1fr))}nav b{width:100%}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Зимова подорож 2026</b><a href="#team">Хто їде</a><a href="#days">Програма</a><a href="#food">Смаколики</a><a href="#pack">Збори</a><a href="#quest">Квест</a></div></nav>
+<nav><div class="wrap"><b>Зимова подорож 2026</b><a href="#team">Хто їде</a><a href="#days">Програма</a><a href="#cities">Міста</a><a href="#food">Смаколики</a><a href="#pack">Збори</a><a href="#quest">Квест</a></div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
 <h1>В передчутті Різдва, <span>в очікуванні дива</span></h1>
@@ -180,13 +196,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <p class="meta">Організатор може змінювати порядок програми без зміни кількості послуг.</p>
 </div></section>
 
-<section class="band" id="food"><div class="wrap">
+<section class="band" id="cities"><div class="wrap">
+<h2>Чотири міста: факти й відео</h2>
+<p class="lead">Що цікавого знати про кожну столицю, як привітатися місцевою мовою і що подивитися на YouTube українською ще до поїздки.</p>
+<div class="cities" id="cityList"></div>
+<p class="meta">Відео від українських тревел-блогерів, знайдені пошуком YouTube. Батькам варто переглянути їх першими.</p>
+</div></section>
+
+<section class="band days" id="food"><div class="wrap">
 <h2>Що скуштувати на ярмарках</h2>
 <p class="lead">Маленький гастро-квест: спробуйте хоча б три смаколики і оберіть найсмачніший.</p>
 <div class="food" id="foodList"></div>
 </div></section>
 
-<section class="band days" id="pack"><div class="wrap">
+<section class="band" id="pack"><div class="wrap">
 <h2>Збираємось у дорогу</h2>
 <div class="two">
 <div class="box">
@@ -276,6 +299,24 @@ const days=[
 ];
 const today=new Date(),td=String(today.getDate()).padStart(2,'0')+'.'+String(today.getMonth()+1).padStart(2,'0');
 $('dayList').innerHTML=days.map(x=>`<article class="day${today.getFullYear()===2026&&td===x.d?' now':''}" style="--c:${x.c}"><div class="dn">День ${x.n}<small>${x.d}, ${x.w}</small></div><div><span class="flag">${x.flag}</span><h3>${x.t}</h3><p>${x.txt}</p><ul class="see">${x.see.map(s=>`<li>${s}</li>`).join('')}</ul>${x.hotel?`<p class="hotel">Ночуємо: <b>${x.hotel}</b></p>`:''}${x.extra?`<span class="extra">${x.extra}</span>`:''}</div></article>`).join('');
+
+/* cities */
+const yt='<svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#e8414b"/><path d="M11 5l8 5-8 5Z" fill="#fff"/></svg>';
+const cities=[
+ {n:'Будапешт',c:'#e8414b',sub:'Угорщина · валюта форинт · 10-11 грудня',w:[['Сія!','привіт (Szia)'],['Кесенем','дякую (Köszönöm)']],
+  f:['Колись це були два окремі міста: Буда на пагорбах і Пешт на рівнині. Їх розділяє Дунай, а об\'єднали у 1873 році.','Парламент найбільша будівля Угорщини: у ньому майже 700 кімнат.','Базиліка Святого Іштвана і Парламент мають однакову висоту 96 метрів, і в центрі міста не можна будувати вище.','Про левів Ланцюгового мосту кажуть, що скульптор забув зробити їм язики. Насправді язики є, просто знизу їх не видно!','Тут працює найстаріше метро континентальної Європи (1896), а кубик Рубіка придумав угорець Ерньо Рубік.'],
+  v:[['Різдвяний Будапешт: палаци, кухня і ярмарки','72_bArJH91k'],['Будапешт: магія вечірнього Дунаю','P1Pi6t2BNdM'],['Будапешт: столиця Угорщини за 1 день','LDyorI4AFss']]},
+ {n:'Братислава',c:'#3fb37f',sub:'Словаччина · валюта євро · 11 грудня',w:[['Агой!','привіт (Ahoj)'],['Дякуєм','дякую (Ďakujem)']],
+  f:['Єдина столиця світу, що межує одразу з двома країнами: Австрією та Угорщиною.','Замок із чотирма вежами на пагорбі схожий на перевернутий стіл, так його жартома й називають.','У старому місті з каналізаційного люка визирає бронзовий робітник Чуміл. Шукайте його!','У соборі Святого Мартина майже 300 років коронували угорських королів, серед них Марію Терезію.'],
+  v:[['Братислава: що подивитись і куди піти','CDDiDqFvQcE'],['Словаччина. Братислава. Унікальна світова столиця!','YatlURmkbJ8'],['Братислава за один день','B_ck7jII0GM']]},
+ {n:'Відень',c:'#ffc94a',sub:'Австрія · валюта євро · 12 грудня',w:[['Сервус!','привіт (Servus)'],['Данке','дякую (Danke)']],
+  f:['Тут жили і писали музику Моцарт, Гайдн, Бетховен і Штраус, тому Відень називають містом музики.','Хофбург понад 600 років був домом династії Габсбургів, у палаці близько 2600 кімнат.','Дах собору Святого Стефана викладено з приблизно 230 000 кольорових черепиць, що складаються у візерунок з орлами.','Біля Ратуші відбувається один з найвідоміших різдвяних ярмарків Європи з ковзанкою і каруселями.','У Відні працює найстаріший зоопарк світу, Шенбрунн, відкритий у 1752 році.'],
+  v:[['Святковий Відень: різдвяні ярмарки і Шенбрунн','s_wRuGYGXGM'],['Що подивитися у Відні за 1 день','dYx9bYA_Efc'],['Казковий Відень: Опера і собор Святого Штефана','x7RP-PLxnYU']]},
+ {n:'Прага',c:'#7fc8ff',sub:'Чехія · валюта крона · 13 грудня',w:[['Агой!','привіт (Ahoj)'],['Дєкую','дякую (Děkuji)']],
+  f:['Астрономічному годиннику понад 600 років (1410). Щогодини у віконцях проходять апостоли, а скелет дзвонить у дзвоник.','Карлів міст будували з 1357 року, на ньому 30 статуй. Кажуть, хто торкнеться фігурки святого Яна Непомуцького, той повернеться до Праги.','Каролінум належить Карловому університету, найстарішому в Центральній Європі (1348).','Дві вежі Тинського храму мають різну ширину: їх прозвали Адамом і Євою.','Порохова вежа отримала назву, бо колись у ній зберігали порох.'],
+  v:[['Прага. Карлів міст і туристичні атракції','ZvGeM_MDxEo'],['Прага, різдвяна Староміська площа','Yw2VvFhEvRE'],['Прага за 4 дні: Староміська площа, набережна','AkwSsB1ekh8']]}
+];
+$('cityList').innerHTML=cities.map(c=>`<article class="city" style="--c:${c.c}"><header><h3>${c.n}</h3><p>${c.sub}</p></header><div class="cbody"><div class="words">${c.w.map(w=>`<div><b>${w[0]}</b>${w[1]}</div>`).join('')}</div><h4>Цікаві факти</h4><ul class="facts">${c.f.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Відео українською</h4><ul class="vids">${c.v.map(v=>`<li><a href="https://www.youtube.com/watch?v=${v[1]}" target="_blank" rel="noopener">${yt}<span>${v[0]}</span></a></li>`).join('')}</ul></div></article>`).join('');
 
 /* food */
 const ic=(body)=>`<svg viewBox="0 0 64 64" aria-hidden="true">${body}</svg>`;
