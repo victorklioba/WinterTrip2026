@@ -27,8 +27,8 @@ const css=`#road .r-grid{display:grid;grid-template-columns:repeat(auto-fit,minm
 #road td b{display:block}
 #road td i{font-style:normal;color:var(--r-accent);font-weight:700}
 #road .r-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-#road .r-rate{background:var(--r-soft);border-radius:16px;padding:12px;text-align:center}
-#road .r-rate b{display:block;font-size:20px;white-space:nowrap}
+#road .r-rate{background:var(--r-soft);border-radius:16px;padding:12px 4px;text-align:center}
+#road .r-rate b{display:block;font-size:clamp(15px,4.4vw,20px);white-space:nowrap}
 #road .r-rate span{font-size:13px;color:var(--r-mute)}
 #road .r-conv{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #road input,#road select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--r-line);background:var(--r-soft);color:var(--r-ink)}

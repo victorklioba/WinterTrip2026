@@ -1,6 +1,6 @@
 /* Offline cache for the trip site. Pages and files: cache first, refreshed in the background.
    Weather and currency: network first, cached copy when offline. */
-const V='wt-v1';
+const V='wt-v2';
 const CORE=['./','index.html','apple.html','material.html','road.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
