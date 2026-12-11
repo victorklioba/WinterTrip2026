@@ -1,0 +1,23 @@
+import { chromium } from 'playwright';
+import { spawn } from 'child_process';
+import fs from 'fs';
+const [oldDir, newDir] = process.argv.slice(2);
+const site = '/tmp/swsite';
+fs.rmSync(site, { recursive: true, force: true }); fs.cpSync(oldDir, site, { recursive: true });
+const srv = spawn('npx', ['http-server', site, '-p', '8098', '-c-1', '-s'], { stdio: 'ignore' });
+await new Promise(r => setTimeout(r, 2500));
+const b = await chromium.launch({ channel: 'chrome' });
+const ctx = await b.newContext({ viewport: { width: 390, height: 800 } });
+await ctx.route(/open-meteo|er-api/, r => r.abort());
+const p = await ctx.newPage();
+await p.goto('http://localhost:8098/index.html'); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForTimeout(500);
+const w = () => p.evaluate(() => { const a = document.querySelector('.links a'); return getComputedStyle(a).flexShrink + ' ' + a.getBoundingClientRect().width.toFixed(0) + '/' + a.scrollWidth });
+console.log('old site, nav:', await w());
+for (const f of fs.readdirSync(newDir)) if (/\.(html|js|webmanifest|svg|png)$/.test(f)) fs.copyFileSync(newDir + '/' + f, site + '/' + f);
+await p.reload(); await p.waitForTimeout(2500);
+console.log('after 1 reload:', await w());
+await p.reload(); await p.waitForTimeout(1500); console.log('after 2 reloads:', await w());
+for (const f of ['index.html']) { fs.writeFileSync(site + '/' + f, fs.readFileSync(site + '/' + f, 'utf8').replace('</body>', '<i id="mk"></i></body>')); }
+fs.writeFileSync(site + '/sw.js', fs.readFileSync(site + '/sw.js', 'utf8').replace("wt-v3", "wt-v4"));
+await p.reload(); await p.waitForTimeout(2500); console.log('v3 to v4 after 1 reload, has marker:', await p.locator('#mk').count() === 1);
+await b.close(); srv.kill();

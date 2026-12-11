@@ -49,9 +49,9 @@ nav{position:sticky;top:0;z-index:20;background:var(--s);transition:box-shadow .
 nav .wrap{display:flex;align-items:center;gap:16px;height:64px;padding-inline:max(16px,env(safe-area-inset-left))}
 nav b{font-size:22px;font-weight:800;font-variation-settings:"wdth" 110;white-space:nowrap;display:flex;align-items:center;gap:10px}
 nav b svg{width:32px;height:32px}
-.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links{display:flex;flex-wrap:nowrap;min-width:0;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .links::-webkit-scrollbar{display:none}
-.links a{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;transition:background .2s}
+.links a{flex:0 0 auto;min-width:max-content;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;transition:background .2s}
 .links a svg{width:20px;height:20px;fill:currentColor;display:none}
 .links a:hover{background:var(--secc);color:var(--on-secc)}
 .links a.on{background:var(--secc);color:var(--on-secc)}

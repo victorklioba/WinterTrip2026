@@ -116,6 +116,7 @@ drawPh();loadWx();loadRates();
 }
 /* offline: service worker */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
- window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})});
+ const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded||!hadCtl)return;reloaded=true;if(sessionStorage.getItem('wt-sw')!=='v3'){try{sessionStorage.setItem('wt-sw','v3')}catch(e){}location.reload()}});
 }
 }
