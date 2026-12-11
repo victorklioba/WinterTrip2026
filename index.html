@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2a5c">
 <title>Велика Різдвяна Пригода</title>
-<meta name="claude:search" content="Яскравий дитячий міні-сайт про зимову автобусну подорож на різдвяні ярмарки Будапешта, Відня і Праги з ночівлею в Братиславі. Карта-гра маршруту з автобусом, що показує, де зараз родина, герої подорожі, рівні-дні, місії в кожному місті для різного віку, картинкове бінго для малечі, бінго для старших, таймер подорожі і список речей. Схоже на настільну гру або дитячий путівник.">
+<meta name="claude:search" content="Яскравий дитячий міні-сайт про зимову автобусну подорож на різдвяні ярмарки Будапешта, Відня і Праги з ночівлею в Братиславі. Карта-гра маршруту з автобусом, що показує, де зараз родина, герої подорожі, рівні-дні, місії в кожному місті для різного віку, картинкове бінго для малечі, бінго для старших, таймер подорожі і список речей. Схоже на настільну гру або дитячий путівник. Розділ «В дорозі»: погода, фрази, курси валют і контакти, працює офлайн.">
 <meta name="description" content="Велика Різдвяна Пригода 10-14 грудня 2026: Будапешт, Відень, Прага.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -169,10 +173,11 @@ footer a{color:var(--sun)}
 @media(prefers-reduced-motion:reduce){.snow circle,.bus{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:960px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.tiers{grid-template-columns:1fr}.tier{border-right:0;border-bottom:3px dashed var(--line)}.tier:last-child{border-bottom:0}.games,.two{grid-template-columns:1fr}.food,.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){body{font-size:16px}nav b{display:none}.links{margin-left:0}.hero h1{font-size:clamp(26px,8vw,40px)}.hsub{font-size:13px}.team,.food,.rules{grid-template-columns:1fr}.lvl{grid-template-columns:1fr}.lvl .num{flex-direction:row;gap:10px;justify-content:flex-start;padding:12px 18px}.lvl .num b{font-size:32px}.bingo{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{height:620px}.count{gap:6px}.count div{border-radius:16px}.hero-card{grid-template-columns:80px minmax(0,1fr)}.av{width:80px;height:80px}}
+#road{--r-card:var(--card);--r-soft:var(--soft);--r-ink:var(--ink);--r-mute:var(--mute);--r-line:var(--line);--r-accent:var(--blue);--r-radius:28px;--r-border:3px solid var(--line);--r-sh:var(--sh)}
 </style>
 </head>
 <body>
-<nav aria-label="Розділи"><div class="wrap"><b><i></i>Різдвяна Пригода</b><div class="links"><a href="#map">Карта</a><a href="#team">Герої</a><a href="#days">Рівні</a><a href="#cities">Місії</a><a href="#quest">Бінго</a><a href="#food">Смаколики</a><a href="#pack">Збори</a></div></div></nav>
+<nav aria-label="Розділи"><div class="wrap"><b><i></i>Різдвяна Пригода</b><div class="links"><a href="#onroad">В дорозі</a><a href="#map">Карта</a><a href="#team">Герої</a><a href="#days">Рівні</a><a href="#cities">Місії</a><a href="#quest">Бінго</a><a href="#food">Смаколики</a><a href="#pack">Збори</a></div></div></nav>
 
 <header class="hero" id="top">
 <div class="htext">
@@ -233,6 +238,11 @@ footer a{color:var(--sun)}
 <p id="cdText">До старту біля ТЦ «Скриня» залишилось</p>
 <div class="count" id="cd"><div style="--c:#ff7ab6"><b id="cdD">0</b><small>днів</small></div><div style="--c:#ffc93c"><b id="cdH">0</b><small>годин</small></div><div style="--c:#4cc9f0"><b id="cdM">0</b><small>хвилин</small></div><div style="--c:#20c997"><b id="cdS">0</b><small>секунд</small></div></div>
 </div></div>
+
+<section class="band soft" id="onroad"><div class="wrap">
+<div class="head"><span class="tag">Корисне зараз</span><h2>В дорозі.</h2><p>Погода на кожен день, чарівні слова місцевими мовами, курси валют і важливі контакти. Працює навіть без інтернету.</p></div>
+<div id="road"></div>
+</div></section>
 
 <section class="band" id="map"><div class="wrap">
 <div class="head"><span class="tag">Карта пригоди</span><h2>Де зараз наш автобус?</h2><p>Маршрут як настільна гра: шість зупинок від Львова і назад. Автобус на карті сам рухається з часом.</p></div>
@@ -398,7 +408,7 @@ const cities=[
   f:['Тут жили Моцарт, Гайдн, Бетховен і Штраус, тому Відень називають містом музики.','Дзвін Пуммерін у соборі Святого Стефана важить понад 20 тонн, як чотири слони!','Хофбург понад 600 років був домом імператорів Габсбургів.','У Відні найстаріший зоопарк світу, Шенбрунн (1752).'],
   ch:[['Знайди на даху','На даху собору Святого Стефана з кольорової черепиці викладено двоголового орла і герби Відня та Австрії. Знайдіть їх.'],['Маршрут-челендж','Від Опери до собору Святого Стефана пішки приблизно 10 хвилин. Прокладіть маршрут на карті і ведіть групу.'],['Подумати','Відень часто називають одним з найзручніших для життя міст світу. Помітьте три речі, які роблять місто зручним.']],
   v:[['Святковий Відень: різдвяні ярмарки і Шенбрунн','s_wRuGYGXGM'],['Що подивитися у Відні за 1 день','dYx9bYA_Efc'],['Казковий Відень: Опера і собор Святого Штефана','x7RP-PLxnYU']]},
- {n:'Прага',c:'#4cc9f0',c2:'#ffc93c',sub:'Чехія · крона · 13 грудня',w:[['Агой!','привіт'],['Дєкую','дякую']],
+ {n:'Прага',c:'#4cc9f0',c2:'#ffc93c',sub:'Чехія · крона · 13 грудня',w:[['Агой!','привіт'],['Дєкуї','дякую']],
   spot:[['clock','Чарівний годинник'],['bridge','Міст зі статуями'],['spire','Дві вежі'],['trdlo','Трдельник']],
   f:['Астрономічному годиннику понад 600 років. Щогодини в ньому проходять апостоли, а скелетик дзвонить у дзвоник.','На Карловому мосту 30 статуй. Хто торкнеться фігурки святого Яна Непомуцького, той повернеться до Праги.','Дві вежі Тинського храму різної ширини: їх прозвали Адамом і Євою.','Порохова вежа так називається, бо колись у ній зберігали порох.'],
   ch:[['Розшифруй годинник','Астрономічний годинник показує кілька часів одразу: звичайний, старочеський і зоряний. Розберіться на місці, де який.'],['Для студента','Каролінум належить Карловому університету (1348), найстарішому в Центральній Європі. Олексію: порівняй зі своїм університетом!'],['Фото-челендж','Карлів міст і Празький град з кораблика на Влтаві ввечері.']],
@@ -456,5 +466,6 @@ const tick=()=>{const now=Date.now();
 tick();setInterval(tick,1000);
 }
 </script>
+<script src="road.js" defer></script>
 </body>
 </html>

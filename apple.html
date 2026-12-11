@@ -6,8 +6,12 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>Різдвяна подорож Європою</title>
-<meta name="claude:search" content="Родинний міні-сайт про зимову автобусну подорож на різдвяні ярмарки: Будапешт, Братислава, Відень і Прага. Чистий дизайн у стилі Apple: великий заголовок, нічна ілюстрація міст у заокругленій плитці, учасники з аватарами-ініціалами, програма по днях, факти про міста з відео, зворотний відлік, список речей і дитячий квест-бінго.">
+<meta name="claude:search" content="Родинний міні-сайт про зимову автобусну подорож на різдвяні ярмарки: Будапешт, Братислава, Відень і Прага. Чистий дизайн у стилі Apple: великий заголовок, нічна ілюстрація міст у заокругленій плитці, учасники з аватарами-ініціалами, програма по днях, факти про міста з відео, зворотний відлік, список речей і дитячий квест-бінго. Розділ «В дорозі»: погода, фрази, курси валют і контакти, працює офлайн.">
 <meta name="description" content="Різдвяна подорож 10-14 грудня 2026: Будапешт, Братислава, Відень, Прага.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -143,10 +147,11 @@ footer{background:var(--alt);color:var(--mute);font-size:13px;padding:24px max(2
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:900px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}.food,.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.cities,.two{grid-template-columns:1fr}.day{grid-template-columns:1fr;gap:12px}.dn small{display:inline;margin-left:10px}}
 @media(max-width:600px){body{font-size:16px}nav b{display:none}.links{margin-left:0;gap:18px}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.food,.rules{grid-template-columns:1fr}.bingo{grid-template-columns:repeat(2,minmax(0,1fr))}.route{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:-22px;padding-inline:22px}.stage{margin-inline:-6px;border-radius:20px}.words b{font-size:17px}.fam div{width:100%;text-align:center}}
+#road{--r-card:var(--tile);--r-soft:var(--tile2);--r-ink:var(--ink);--r-mute:var(--mute);--r-line:var(--line);--r-accent:var(--blue);--r-radius:28px;--r-sh:var(--sh)}
 </style>
 </head>
 <body>
-<nav aria-label="Розділи"><div class="wrap"><b>Різдвяна подорож</b><div class="links"><a href="#team">Хто їде</a><a href="#days">Програма</a><a href="#cities">Міста</a><a href="#food">Смаколики</a><a href="#pack">Збори</a><a href="#quest">Квест</a></div></div></nav>
+<nav aria-label="Розділи"><div class="wrap"><b>Різдвяна подорож</b><div class="links"><a href="#onroad">В дорозі</a><a href="#team">Хто їде</a><a href="#days">Програма</a><a href="#cities">Міста</a><a href="#food">Смаколики</a><a href="#pack">Збори</a><a href="#quest">Квест</a></div></div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
 <span class="eyebrow">10-14 грудня 2026</span>
@@ -210,6 +215,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <div class="count" id="cd"><div><b id="cdD">0</b><small>днів</small></div><div><b id="cdH">0</b><small>годин</small></div><div><b id="cdM">0</b><small>хвилин</small></div><div><b id="cdS">0</b><small>секунд</small></div></div>
 </div>
 </header>
+
+<section class="band alt" id="onroad"><div class="wrap">
+<div class="head"><span class="eyebrow">Корисне зараз</span><h2>В дорозі.</h2><p>Погода на кожен день, чарівні слова місцевими мовами, курси валют і важливі контакти. Працює навіть без інтернету.</p></div>
+<div id="road"></div>
+</div></section>
 
 <section class="band alt" id="team"><div class="wrap">
 <div class="head"><span class="eyebrow">Команда</span><h2>Хто їде.</h2><p>Дві сестри і четверо дітей: одна велика команда, один автобус і три різдвяні міста.</p></div>
@@ -337,7 +347,7 @@ const cities=[
  {n:'Відень',c:'#ff9f0a',sub:'Австрія · валюта євро · 12 грудня',w:[['Сервус!','привіт (Servus)'],['Данке','дякую (Danke)']],
   f:['Тут жили і писали музику Моцарт, Гайдн, Бетховен і Штраус, тому Відень називають містом музики.','Хофбург понад 600 років був домом династії Габсбургів, у палаці близько 2600 кімнат.','Дах собору Святого Стефана викладено з приблизно 230 000 кольорових черепиць, що складаються у візерунок з орлами.','Біля Ратуші відбувається один з найвідоміших різдвяних ярмарків Європи з ковзанкою і каруселями.','У Відні працює найстаріший зоопарк світу, Шенбрунн, відкритий у 1752 році.'],
   v:[['Святковий Відень: різдвяні ярмарки і Шенбрунн','s_wRuGYGXGM'],['Що подивитися у Відні за 1 день','dYx9bYA_Efc'],['Казковий Відень: Опера і собор Святого Штефана','x7RP-PLxnYU']]},
- {n:'Прага',c:'#0a84ff',sub:'Чехія · валюта крона · 13 грудня',w:[['Агой!','привіт (Ahoj)'],['Дєкую','дякую (Děkuji)']],
+ {n:'Прага',c:'#0a84ff',sub:'Чехія · валюта крона · 13 грудня',w:[['Агой!','привіт (Ahoj)'],['Дєкуї','дякую (Děkuji)']],
   f:['Астрономічному годиннику понад 600 років (1410). Щогодини у віконцях проходять апостоли, а скелет дзвонить у дзвоник.','Карлів міст будували з 1357 року, на ньому 30 статуй. Кажуть, хто торкнеться фігурки святого Яна Непомуцького, той повернеться до Праги.','Каролінум належить Карловому університету, найстарішому в Центральній Європі (1348).','Дві вежі Тинського храму мають різну ширину: їх прозвали Адамом і Євою.','Порохова вежа отримала назву, бо колись у ній зберігали порох.'],
   v:[['Прага. Карлів міст і туристичні атракції','ZvGeM_MDxEo'],['Прага, різдвяна Староміська площа','Yw2VvFhEvRE'],['Прага за 4 дні: Староміська площа, набережна','AkwSsB1ekh8']]}
 ];
@@ -384,5 +394,6 @@ const tick=()=>{const now=Date.now();
 tick();setInterval(tick,1000);
 }
 </script>
+<script src="road.js" defer></script>
 </body>
 </html>
